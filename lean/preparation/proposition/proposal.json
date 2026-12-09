@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Each edge receives exactly one direction, and every vertex has equal indegree and outdegree.",
+      "id": "labeled-eulerian-orientations",
+      "lean_fragment": "abbrev GilmanVariance.Vertex (n m : ℕ) := Fin n ⊕ Fin m\nabbrev GilmanVariance.Orientation (n m : ℕ) := Fin n → Fin m → Bool\n\nopen GilmanVariance\n\n/-- Every cross-edge has one direction, and there are no edges within either part. -/\ndef GilmanVariance.Arc {n m : ℕ} (o : Orientation n m) : Vertex n m → Vertex n m → Prop\n  | .inl i, .inr j => o i j = true\n  | .inr j, .inl i => o i j = false\n  | _, _ => False\n\nlocal instance {n m : ℕ} (o : Orientation n m) : DecidableRel (Arc o)\n  | .inl _, .inr _ | .inr _, .inl _ => inferInstanceAs (Decidable (_ = _ : Prop))\n  | .inl _, .inl _ | .inr _, .inr _ => isFalse id\n\nprivate def adjacent {n m : ℕ} (o : Orientation n m) (u v : Vertex n m) : ℚ :=\n  if Arc o u v then 1 else 0\n\n/-- At each vertex the outdegree equals the indegree. -/\nabbrev GilmanVariance.EulerianOrientation (n m : ℕ) :=\n  {o : Orientation n m // ∀ v, (∑ u, adjacent o v u) = ∑ u, adjacent o u v}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Label the part of size $n$ by $0,\\ldots,n-1$ and fix its vertex $0$ as the root. Let $\\operatorname{arb}(G)$ count spanning trees directed toward this root.",
+      "id": "inward-spanning-tree-count",
+      "lean_fragment": "private def underlying {V : Type} (edges : Finset (V × V)) : SimpleGraph V :=\n  SimpleGraph.fromRel (fun u v => (u, v) ∈ edges)\n\n/-- A spanning tree with edges stored as pairs (parent, child) and arcs directed to the root. -/\ndef GilmanVariance.InArborescence {V : Type} (arc : V → V → Prop) (root : V) :=\n  {edges : Finset (V × V) //\n    ((∀ e ∈ edges, e.1 ≠ e.2) ∧ (underlying edges).IsAcyclic ∧\n      (∀ v, (underlying edges).Reachable v root) ∧\n      (∀ u v, (u, v) ∈ edges → (underlying edges).dist root u < (underlying edges).dist root v)) ∧\n    ∀ e ∈ edges, arc e.2 e.1}\n\nprivate noncomputable def arborescenceFintype {V : Type} [Fintype V]\n    (arc : V → V → Prop) (root : V) :\n    Fintype (InArborescence arc root) := by\n  classical\n  unfold InArborescence\n  infer_instance",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$f(G)=\\operatorname{arb}(G)\\left(\\frac{2}{m}\\right)^{n-1}\\left(\\frac{2}{n}\\right)^{m-1},\\qquad V(n,m)=\\operatorname{Var}(f(G)).$$",
+      "id": "uniform-normalized-variance",
+      "lean_fragment": "noncomputable def GilmanVariance.normalizedVariance {n m : ℕ} (root : Vertex n m) : ℝ :=\n  variance (fun o : EulerianOrientation n m =>\n    ((@Fintype.card _ (arborescenceFintype (Arc o.val) root) : ℕ) : ℝ) *\n      (2 / (m : ℝ)) ^ (n - 1) * (2 / (n : ℝ)) ^ (m - 1)) (uniformOn Set.univ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "That is, do there exist real constants $c,C>0$ and a single natural threshold $N$ such that every pair of positive even integers $n,m\\ge N$ satisfies",
+      "id": "joint-growth-quantifiers",
+      "lean_fragment": "  ∃ c C : ℝ, 0 < c ∧ 0 < C ∧ ∃ N : ℕ,\n    ∀ n m : ℕ, N ≤ n → N ≤ m → ∀ (hn : 0 < n), 0 < m → Even n → Even m →\n      let v := normalizedVariance (n := n) (m := m) (Sum.inl ⟨0, hn⟩)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\frac{c}{\\min(m,n)}\\le V(n,m)\\le\\frac{C}{\\min(m,n)}.$$",
+      "id": "two-sided-rate",
+      "lean_fragment": "c / ((min m n : ℕ) : ℝ) ≤ v ∧ v ≤ C / ((min m n : ℕ) : ℝ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7b48374552fdae277ddb98cfdd1a4cde89045e7f",
+  "reading": {
+    "en": {
+      "contribution": "The formal target makes the finite sampling law, inward-tree count, normalization, and order of joint quantifiers explicit. The proof candidate cites the TrureTuring refutation of the joint lower bound.",
+      "credit": "Pico Gilman posed Question 3.4 in arXiv:2612.00800v1 and established the vanishing variance context. The Boolean graph encoding and the subsequent Lean refutation draw on the fixed TrureTuring development.",
+      "motivation": "A joint variance bound would measure how tightly normalized arborescence counts concentrate under uniform Eulerian orientations across every aspect ratio of a complete bipartite graph.",
+      "statement": "Is $V(n,m)$ of order $\\Theta(1/\\min(m,n))$ as both part sizes tend to infinity at arbitrary relative rates?\n\nThat is, do there exist real constants $c,C>0$ and a single natural threshold $N$ such that every pair of positive even integers $n,m\\ge N$ satisfies\n\n$$\\frac{c}{\\min(m,n)}\\le V(n,m)\\le\\frac{C}{\\min(m,n)}.$$",
+      "title": "Joint variance rate for normalized arborescence counts (Gilman's Question 3.4)"
+    },
+    "zh": {
+      "contribution": "Lean 目标明确给出有限均匀抽样、内向生成树计数、归一化因子及联合量词顺序。证明候选引用 TrureTuring 对联合下界的否证。",
+      "credit": "Pico Gilman 在 arXiv:2612.00800v1 中提出第 3.4 题，并给出方差趋零的背景结果。布尔图编码和后续 Lean 否证沿用固定提交的 TrureTuring 成果。",
+      "motivation": "联合方差界可以量化完全二分图在任意部大小比例下，均匀欧拉定向的归一化内向生成树数的集中程度。",
+      "statement": "当两个部的大小同时趋于无穷、相对增长速率任意时，方差 $V(n,m)$ 是否为 $\\Theta(1/\\min(m,n))$？\n\n具体而言，是否存在实常数 $c,C>0$ 和同一个自然数阈值 $N$，使得对所有满足 $n,m\\ge N$ 的正偶数 $n,m$，都有\n\n$$\\frac{c}{\\min(m,n)}\\le V(n,m)\\le\\frac{C}{\\min(m,n)}.$$",
+      "title": "完全二分图欧拉定向的归一化生成内向树数方差（Gilman 第 3.4 题第二句）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-090247-BAF7-GilmanJointArborescenceVariance",
+  "review_scope": {
+    "boundary_cases": "Both sizes have minimum admissible value two. Positivity provides the root and nonzero normalizing denominators. Equality at the common threshold and equal part sizes are included.",
+    "correspondence": {
+      "conclusion": "There exist positive real constants c and C and a natural N such that every admissible n,m at least N has normalized variance between c/min(m,n) and C/min(m,n), inclusive.",
+      "correspondence": "The Boolean arc relation represents precisely the oriented cross-edges. A connected acyclic edge set ordered by distance from the root with child-to-parent arcs gives each inward tree once. Lean normalizes the cardinality with the same factors and uses the same joint quantifiers.",
+      "definitions": "The frozen manuscript and Lean count spanning trees directed to a fixed left root in each labeled Eulerian orientation of K_{n,m}, then take the real variance of the normalized count under the uniform law.",
+      "hypotheses": "The two part sizes are positive even naturals. Both exceed or equal the same threshold and their relative growth is unrestricted. Degree balance gives Eulerian orientations because the underlying graph is connected.",
+      "reviewer": "site-review-Bpw0GMaAIBZqFn5Eu6mZL9driVE3atYLbWSexUYiThM",
+      "scope": "The registration is the proposed two-sided rate in Question 3.4. The first sentence asks for the broader dependence of variance on the two sizes. Gilman provides the vanishing variance context and TrureTuring supplies the subsequent refutation of the rate.",
+      "source_statement": "Pico Gilman asks for the joint Θ(1/min(m,n)) rate in the second sentence of Question 3.4, §3, p. 14 of Ratios of Bounds on Arborescences, arXiv:2612.00800v1. The preceding paragraph defines f(G)."
+    },
+    "dependencies": "The frozen Lean target imports four Mathlib modules for simple graphs, uniform measures, and variances. Gilman pp. 1–2, 4, 10, 12, and 14 establish the definitions and interpretation. The proof candidate references the fixed TrureTuring theorem in a separate file.",
+    "domains": "Positive even part sizes, vertices in Fin n ⊕ Fin m, the finite labeled balanced orientations and their inward trees, and real quantities for normalized counts, variances, and bound constants.",
+    "nonvacuity": "The complete bipartite graph is connected at positive sizes. Alternating signs across the two indexing parities have zero row and column sums for every positive even pair, so the finite uniform sampling law has support.",
+    "preparer": "site-publication-7b48374552fdae277ddb98cfdd1a4cde89045e7f",
+    "reviewer": "site-review-Bpw0GMaAIBZqFn5Eu6mZL9driVE3atYLbWSexUYiThM",
+    "source_sha256": "abf295a9ade95f8ef3df45f2871a11b179c7897674bfb61c1cf692e47549a75f",
+    "target_digest": "3938881247dab8a036d81f90d433f005b3424b8cf0f0a39c926206b66691a868"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Pico Gilman"
+    ],
+    "locator": "§3, Question 3.4, second sentence, printed p. 14. The preceding paragraph defines f(G). The joint growth convention is on p. 4 and the uniform orientation model is on p. 12.",
+    "path": "README.md",
+    "prior_credit": "Pico Gilman posed the question and established that the variance tends to zero in this joint limit. The cited TrureTuring Lean theorem refutes the proposed two-sided rate through arbitrarily unbalanced positive even part sizes.",
+    "revision": "7b48374552fdae277ddb98cfdd1a4cde89045e7f",
+    "sha256": "abf295a9ade95f8ef3df45f2871a11b179c7897674bfb61c1cf692e47549a75f"
+  },
+  "source_digest": "abf295a9ade95f8ef3df45f2871a11b179c7897674bfb61c1cf692e47549a75f",
+  "sources": {
+    "README.md": {
+      "sha256": "abf295a9ade95f8ef3df45f2871a11b179c7897674bfb61c1cf692e47549a75f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.SimpleGraph.Acyclic\nimport Mathlib.Combinatorics.SimpleGraph.Metric\nimport Mathlib.Probability.Moments.Variance\nimport Mathlib.Probability.UniformOn\n\nopen MeasureTheory ProbabilityTheory\nopen scoped BigOperators\n\nabbrev GilmanVariance.Vertex (n m : ℕ) := Fin n ⊕ Fin m\nabbrev GilmanVariance.Orientation (n m : ℕ) := Fin n → Fin m → Bool\n\nopen GilmanVariance\n\n/-- Every cross-edge has one direction, and there are no edges within either part. -/\ndef GilmanVariance.Arc {n m : ℕ} (o : Orientation n m) : Vertex n m → Vertex n m → Prop\n  | .inl i, .inr j => o i j = true\n  | .inr j, .inl i => o i j = false\n  | _, _ => False\n\nlocal instance {n m : ℕ} (o : Orientation n m) : DecidableRel (Arc o)\n  | .inl _, .inr _ | .inr _, .inl _ => inferInstanceAs (Decidable (_ = _ : Prop))\n  | .inl _, .inl _ | .inr _, .inr _ => isFalse id\n\nprivate def adjacent {n m : ℕ} (o : Orientation n m) (u v : Vertex n m) : ℚ :=\n  if Arc o u v then 1 else 0\n\n/-- At each vertex the outdegree equals the indegree. -/\nabbrev GilmanVariance.EulerianOrientation (n m : ℕ) :=\n  {o : Orientation n m // ∀ v, (∑ u, adjacent o v u) = ∑ u, adjacent o u v}\n\nprivate def underlying {V : Type} (edges : Finset (V × V)) : SimpleGraph V :=\n  SimpleGraph.fromRel (fun u v => (u, v) ∈ edges)\n\n/-- A spanning tree with edges stored as pairs (parent, child) and arcs directed to the root. -/\ndef GilmanVariance.InArborescence {V : Type} (arc : V → V → Prop) (root : V) :=\n  {edges : Finset (V × V) //\n    ((∀ e ∈ edges, e.1 ≠ e.2) ∧ (underlying edges).IsAcyclic ∧\n      (∀ v, (underlying edges).Reachable v root) ∧\n      (∀ u v, (u, v) ∈ edges → (underlying edges).dist root u < (underlying edges).dist root v)) ∧\n    ∀ e ∈ edges, arc e.2 e.1}\n\nprivate noncomputable def arborescenceFintype {V : Type} [Fintype V]\n    (arc : V → V → Prop) (root : V) :\n    Fintype (InArborescence arc root) := by\n  classical\n  unfold InArborescence\n  infer_instance\n\n/-- The variance of Gilman's normalized count under the uniform law on labeled orientations. -/\nnoncomputable def GilmanVariance.normalizedVariance {n m : ℕ} (root : Vertex n m) : ℝ :=\n  variance (fun o : EulerianOrientation n m =>\n    ((@Fintype.card _ (arborescenceFintype (Arc o.val) root) : ℕ) : ℝ) *\n      (2 / (m : ℝ)) ^ (n - 1) * (2 / (n : ℝ)) ^ (m - 1)) (uniformOn Set.univ)\n\n/-- Gilman, Question 3.4, second sentence, with one threshold for both dimensions. -/\ndef wishpool_target_prop : Prop :=\n  ∃ c C : ℝ, 0 < c ∧ 0 < C ∧ ∃ N : ℕ,\n    ∀ n m : ℕ, N ≤ n → N ≤ m → ∀ (hn : 0 < n), 0 < m → Even n → Even m →\n      let v := normalizedVariance (n := n) (m := m) (Sum.inl ⟨0, hn⟩)\n      c / ((min m n : ℕ) : ℝ) ≤ v ∧ v ≤ C / ((min m n : ℕ) : ℝ)\n",
+    "state": "preparing",
+    "target_digest": "3938881247dab8a036d81f90d433f005b3424b8cf0f0a39c926206b66691a868"
+  },
+  "target_id": "proposition"
+}
