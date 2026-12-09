@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A singleton part would force an odd degree on the other side. The statement restricts both parts to positive even sizes and begins at size two.",
+      "clause": "labeled-eulerian-orientations",
+      "conclusion": "The subtype therefore consists precisely of the labeled Eulerian orientations of the source graph, including the strong connectivity in the definition on p. 1.",
+      "definitions": "The disjoint sum Fin n ⊕ Fin m distinguishes the sides. True gives an arc from left to right and false reverses it. Summing the rational indicators counts the two degrees exactly.",
+      "dependencies": "Finite sums over the two parts compute the in-degree and out-degree in the same graph. The connectedness argument uses positivity of both parts and degree balance of the orientation.",
+      "hypotheses": "Section 3 assumes both part sizes even. For positive sizes the underlying complete bipartite graph is connected, and balance implies strong connectivity by summing the degrees in a source component of the condensation.",
+      "nonvacuity": "Orient left to right exactly at cross-edges whose two indices have the same parity. Each row and each column then has an equal number of the two directions.",
+      "quantifiers": "The Boolean function assigns one direction to each pair of labels across the two parts. The balance predicate ranges over every vertex, including both parts.",
+      "scope_and_credit": "Gilman gives the orientation and Eulerian conventions in §1.1 and the parity assumption in §3 on p. 10. The Boolean representation follows TrureTuring’s BipartiteArborescence definitions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the root the depth is zero, so it is never the child endpoint of an edge. The strict inequality prevents storing the same undirected edge in both orders.",
+      "clause": "inward-spanning-tree-count",
+      "conclusion": "In a tree each nonroot vertex has exactly one neighbor closer to the root. The corresponding arcs give its unique directed path to the root and a single finite-set encoding for each inward tree.",
+      "definitions": "The underlying graph has all vertices, is acyclic, and is connected through reachability to the root. Each edge is stored parent first by strict increase in distance from the root.",
+      "dependencies": "The encoding uses Mathlib’s symmetrized SimpleGraph.fromRel, reachability, distance, and acyclicity. A Fintype counts the finite subtype of edge sets.",
+      "hypotheses": "A stored parent–child pair requires the child-to-parent arc in the sampled orientation. The target uses the zero label on the size-n side, which exists by positivity of n.",
+      "nonvacuity": "A strongly connected orientation has an inward spanning tree by choosing for each nonroot vertex an outgoing arc on a shortest directed path to the root. Directed distance decreases along these chosen arcs.",
+      "quantifiers": "Every vertex must reach the fixed root in the underlying graph of the selected edges. The depth and arc requirements apply to each stored edge.",
+      "scope_and_credit": "Section 1.1 on p. 1 defines inward arborescences and states root independence for Eulerian orientations. The target uses the parent–child encoding from TrureTuring’s BipartiteArborescence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With n or m equal to two, the corresponding natural subtraction gives exponent one. The finite observable also permits variance zero, which is a valid value of the statistic.",
+      "clause": "uniform-normalized-variance",
+      "conclusion": "The resulting real variance is the second centered moment of Gilman’s f(G). The factor involving m has exponent n−1 and the factor involving n has exponent m−1.",
+      "definitions": "The natural cardinality of the inward-tree subtype is cast to a real and multiplied by the two reciprocal powers. Mathlib variance is taken under uniformOn Set.univ on the Eulerian subtype.",
+      "dependencies": "The finite labeled measure and real variance use Mathlib’s UniformOn and Variance modules. The equality with a balanced-sign-matrix model follows from assigning a sign to each Boolean edge choice.",
+      "hypotheses": "The finite orientation set has an element by the alternating parity construction, so its uniform law is a probability law. Positivity of both sizes makes both reciprocal factors well-defined over the reals.",
+      "nonvacuity": "At n = m = 2 the two directed 4-cycles have identical inward-tree counts and both normalization factors are one. The uniform law is defined and the variance is zero.",
+      "quantifiers": "For each admissible pair of part sizes and a fixed root, the observable is evaluated on every labeled balanced orientation with equal probability.",
+      "scope_and_credit": "The paragraph after Equation (14) on p. 12 identifies the labeled sampling model. The paragraph before Question 3.4 on p. 14 supplies the normalization and the variance tending to zero.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The bounds apply at equality with the threshold when the size is positive and even. A zero threshold still restricts both dimensions to positive even naturals.",
+      "clause": "joint-growth-quantifiers",
+      "conclusion": "This is the uniform quantifier order of a joint Θ estimate as both part sizes grow at arbitrary relative rates.",
+      "definitions": "The joint tail consists of pairs of natural sizes satisfying both threshold inequalities. The witness hn supplies the index proof for zero in the fixed left part.",
+      "dependencies": "The p. 4 asymptotic notation and the parity convention at the start of §3 govern the quantifier domain. Lean records them with natural thresholds and explicit Even premises.",
+      "hypotheses": "Both sizes are positive and even as in §3, and each is at least N. The two inequalities impose no upper or lower bound on the ratio of the sizes.",
+      "nonvacuity": "For any N, the common size 2 max(N,1) gives an admissible pair. Fixing one admissible even size also leaves arbitrarily large admissible even choices for the other.",
+      "quantifiers": "Two real constants and one natural threshold are chosen before the universal quantifiers over n and m. The same constants and threshold govern every admissible pair.",
+      "scope_and_credit": "The second sentence of Question 3.4 uses this joint convention. The broader first sentence includes further variance behavior, including along the equal-size family.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At equal sizes both denominators are the common size. For n ≥ m both denominators are m, which is the case used by the fixed upstream refutation.",
+      "clause": "two-sided-rate",
+      "conclusion": "The conjunction represents the proposed Θ law in the affirmative direction. The cited result proves its negation by giving a pair that violates the lower inequality for each candidate c and N.",
+      "definitions": "Lean takes the smaller natural part size and casts it to a real before computing both quotients. The local v denotes the normalized variance at the fixed left root.",
+      "dependencies": "The registration concerns the real inequalities and uses only Mathlib. The refutation separately applies the fixed TrureTuring normalized count identity and a variance estimate for balanced rows conditioned on zero column sums.",
+      "hypotheses": "Both dimensions are positive, so their minimum is positive. Positivity of c makes the proposed lower bound strictly positive throughout the tail.",
+      "nonvacuity": "For any proposed c and N, the fixed upstream argument takes even m ≥ N with m > 2/c and even n ≥ m so that the variance is at most 2/m² and strictly below c/m.",
+      "quantifiers": "Each pair of positive even sizes in the common tail must satisfy both inequalities for the same positive real constants c and C.",
+      "scope_and_credit": "Gilman asks about the two-sided rate on p. 14. TrureTuring’s ArborescenceVarianceRefutation.result supplies the subsequent refutation of that exact joint proposition.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "215bc8d5230cc31b21b99f92eefc040d4233cb379eec1a90950975b1c8b573ea",
+  "repository": "lean4human/L4H-20261209-090247-BAF7-GilmanJointArborescenceVariance",
+  "reviewer_operation": "site-review-Bpw0GMaAIBZqFn5Eu6mZL9driVE3atYLbWSexUYiThM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The manuscript registers the second sentence of Question 3.4. Its interpretation uses the normalized f(G) in the preceding paragraph, the uniform labeled orientation law after Equation (14), the parity convention at the beginning of §3, and the joint growth convention on p. 4. The definitions on pp. 1–2 justify counting inward trees at the fixed root. The target carries the full positive even domain and both inequalities with a single threshold and uniform positive constants. The first sentence asks for the broader variance behavior as a function of both dimensions. The registered affirmative proposition is the one negated by the fixed TrureTuring result.",
+  "source_digest": "abf295a9ade95f8ef3df45f2871a11b179c7897674bfb61c1cf692e47549a75f",
+  "target_id": "proposition"
+}
