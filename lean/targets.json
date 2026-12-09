@@ -24,6 +24,30 @@
           "value": "联合方差估计可以量化归一化生成内向树数的集中程度，并要求同一估计适用于完全二分图两部大小的任意比例。"
         }
       },
+      "review": {
+        "boundary_cases": "Both sizes have minimum admissible value two. Positivity provides the root and nonzero normalizing denominators. Equality at the common threshold and equal part sizes are included.",
+        "correspondence": {
+          "conclusion": "There exist positive real constants c and C and a natural N such that every admissible n,m at least N has normalized variance between c/min(m,n) and C/min(m,n), inclusive.",
+          "correspondence": "The Boolean arc relation represents precisely the oriented cross-edges. A connected acyclic edge set ordered by distance from the root with child-to-parent arcs gives each inward tree once. Lean normalizes the cardinality with the same factors and uses the same joint quantifiers.",
+          "definitions": "The frozen manuscript and Lean count spanning trees directed to a fixed left root in each labeled Eulerian orientation of K_{n,m}, then take the real variance of the normalized count under the uniform law.",
+          "hypotheses": "The two part sizes are positive even naturals. Both exceed or equal the same threshold and their relative growth is unrestricted. Degree balance gives Eulerian orientations because the underlying graph is connected.",
+          "reviewer": "site-review-Bpw0GMaAIBZqFn5Eu6mZL9driVE3atYLbWSexUYiThM",
+          "scope": "The registration is the proposed two-sided rate in Question 3.4. The first sentence asks for the broader dependence of variance on the two sizes. Gilman provides the vanishing variance context and TrureTuring supplies the subsequent refutation of the rate.",
+          "source_statement": "Pico Gilman asks for the joint Θ(1/min(m,n)) rate in the second sentence of Question 3.4, §3, p. 14 of Ratios of Bounds on Arborescences, arXiv:2612.00800v1. The preceding paragraph defines f(G)."
+        },
+        "dependencies": "The frozen Lean target imports four Mathlib modules for simple graphs, uniform measures, and variances. Gilman pp. 1–2, 4, 10, 12, and 14 establish the definitions and interpretation. The proof candidate references the fixed TrureTuring theorem in a separate file.",
+        "domains": "Positive even part sizes, vertices in Fin n ⊕ Fin m, the finite labeled balanced orientations and their inward trees, and real quantities for normalized counts, variances, and bound constants.",
+        "evidence": {
+          "audit_sha256": "5f8954582848fbec0076dcf325d67924f7381906a26dfdc48eba841e73cd4041",
+          "owner_pull_request": 1,
+          "proposal_sha256": "215bc8d5230cc31b21b99f92eefc040d4233cb379eec1a90950975b1c8b573ea"
+        },
+        "nonvacuity": "The complete bipartite graph is connected at positive sizes. Alternating signs across the two indexing parities have zero row and column sums for every positive even pair, so the finite uniform sampling law has support.",
+        "preparer": "site-publication-7b48374552fdae277ddb98cfdd1a4cde89045e7f",
+        "reviewer": "site-review-Bpw0GMaAIBZqFn5Eu6mZL9driVE3atYLbWSexUYiThM",
+        "source_sha256": "abf295a9ade95f8ef3df45f2871a11b179c7897674bfb61c1cf692e47549a75f",
+        "target_digest": "3938881247dab8a036d81f90d433f005b3424b8cf0f0a39c926206b66691a868"
+      },
       "source": {
         "authors": [
           "Pico Gilman"
@@ -34,7 +58,7 @@
         "revision": "7b48374552fdae277ddb98cfdd1a4cde89045e7f",
         "sha256": "abf295a9ade95f8ef3df45f2871a11b179c7897674bfb61c1cf692e47549a75f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "3938881247dab8a036d81f90d433f005b3424b8cf0f0a39c926206b66691a868"
     }
   }
