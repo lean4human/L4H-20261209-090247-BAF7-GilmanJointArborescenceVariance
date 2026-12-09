@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-090247-BAF7-GilmanJointArborescenceVariance",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Is $V(n,m)$ of order $\\Theta(1/\\min(m,n))$ as both part sizes tend to infinity at arbitrary relative rates?\n\nThat is, do there exist real constants $c,C>0$ and a single natural threshold $N$ such that every pair of positive even integers $n,m\\ge N$ satisfies\n\n$$\\frac{c}{\\min(m,n)}\\le V(n,m)\\le\\frac{C}{\\min(m,n)}.$$",
+          "title": "Joint variance rate for normalized arborescence counts (Gilman's Question 3.4)",
+          "value": "A joint variance estimate would quantify concentration of the normalized count uniformly over the aspect ratio of the complete bipartite graph."
+        },
+        "zh": {
+          "statement": "当两个部的大小同时趋于无穷、相对增长速率任意时，方差 $V(n,m)$ 是否为 $\\Theta(1/\\min(m,n))$？\n\n具体而言，是否存在实常数 $c,C>0$ 和同一个自然数阈值 $N$，使得对所有满足 $n,m\\ge N$ 的正偶数 $n,m$，都有\n\n$$\\frac{c}{\\min(m,n)}\\le V(n,m)\\le\\frac{C}{\\min(m,n)}.$$",
+          "title": "完全二分图欧拉定向的归一化生成内向树数方差（Gilman 第 3.4 题第二句）",
+          "value": "联合方差估计可以量化归一化生成内向树数的集中程度，并要求同一估计适用于完全二分图两部大小的任意比例。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Pico Gilman"
+        ],
+        "locator": "§3, Question 3.4, second sentence, printed p. 14. The preceding paragraph defines f(G). The joint growth convention is on p. 4 and the uniform orientation model is on p. 12.",
+        "path": "README.md",
+        "prior_credit": "Pico Gilman posed the question and established that the variance tends to zero in this joint limit. The cited TrureTuring Lean theorem refutes the proposed two-sided rate through arbitrarily unbalanced positive even part sizes.",
+        "revision": "7b48374552fdae277ddb98cfdd1a4cde89045e7f",
+        "sha256": "abf295a9ade95f8ef3df45f2871a11b179c7897674bfb61c1cf692e47549a75f"
+      },
+      "state": "preparing",
+      "target_digest": "3938881247dab8a036d81f90d433f005b3424b8cf0f0a39c926206b66691a868"
+    }
+  }
 }
